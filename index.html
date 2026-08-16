@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pour Sarah ✨</title>
+  <style>
+    :root {
+      --primary: #ff4b72;
+      --secondary: #ff8fa3;
+      --accent: #ffe6a7;
+      --bg-dark: #0f0c20;
+      --text-light: #f8f9fa;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: radial-gradient(circle at center, #1a103c 0%, var(--bg-dark) 100%);
+      color: var(--text-light);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+      padding: 2rem 1rem;
+      position: relative;
+    }
+
+    /* Pluie de cœurs en arrière-plan */
+    .heart-particle {
+      position: absolute;
+      color: var(--secondary);
+      font-size: 1.2rem;
+      pointer-events: none;
+      animation: floatUp linear infinite;
+      opacity: 0.6;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(100vh) scale(0.5) rotate(0deg);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-10vh) scale(1.2) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Carte principale */
+    .card {
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 28px;
+      padding: 3.5rem 3rem;
+      max-width: 680px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6),
+                  0 0 35px rgba(255, 75, 114, 0.15);
+      z-index: 10;
+      transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+    }
+
+    .title {
+      font-size: 2.6rem;
+      color: var(--accent);
+      margin-bottom: 2.5rem;
+      font-weight: normal;
+      letter-spacing: 1.5px;
+      text-shadow: 0 0 15px rgba(255, 230, 167, 0.3);
+      font-style: italic;
+    }
+
+    /* Conteneur de message aéré */
+    .message-container {
+      margin-bottom: 3rem;
+      text-align: left;
+    }
+
+    .message-container p {
+      font-size: 1.15rem;
+      line-height: 1.9;
+      color: #e2e8f0;
+      margin-bottom: 1.8rem;
+      letter-spacing: 0.3px;
+    }
+
+    .message-container p strong {
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    /* Dernier paragraphe mis en valeur */
+    .message-container p.poetic-conclusion {
+      text-align: center;
+      font-style: italic;
+      color: var(--accent);
+      font-size: 1.25rem;
+      margin-top: 2.5rem;
+      margin-bottom: 0;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Boutons */
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, var(--primary) 0%, #d6336c 100%);
+      color: white;
+      border: none;
+      padding: 1.1rem 2.4rem;
+      font-size: 1.05rem;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(255, 75, 114, 0.35);
+      transition: all 0.3s ease;
+      font-family: inherit;
+      outline: none;
+      letter-spacing: 0.5px;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 15px 30px rgba(255, 75, 114, 0.5);
+    }
+
+    /* Animation d'apparition du second message */
+    .fade-out {
+      opacity: 0;
+      transform: translateY(-20deg);
+    }
+
+    .fade-in {
+      animation: fadeIn 0.8s forwards ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .globe-icon {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      display: inline-block;
+      animation: pulse 2s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 2.5rem 1.5rem;
+      }
+      .title {
+        font-size: 2.1rem;
+      }
+      .message-container p {
+        font-size: 1.05rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="mainCard">
+    <h1 class="title">À toi, Sarah ✨</h1>
+    
+    <div class="message-container">
+      <p>
+        Depuis que tu es entrée dans ma vie, le monde semble avoir changé de couleurs.
+        Ton sourire éclaire mes journées, ton intelligence me fascine,
+        et ta voix résonne en moi comme une douce mélodie.
+      </p>
+
+      <p>
+        J’attends chacun de tes messages avec cette impatience que je ne connaissais pas avant toi.
+        C’est fou comme, en si peu de temps, une personne peut devenir si présente dans nos pensées.
+      </p>
+
+      <p>
+        Je ne sais pas encore où cette histoire nous mènera,
+        mais je sais une chose :
+        <strong>j’adore te découvrir, j’adore te parler,
+        et j’adore la lumière que tu apportes dans ma vie.</strong>
+      </p>
+
+      <p class="poetic-conclusion">
+        Sarah, tu es devenue une jolie poésie dans mes journées.
+      </p>
+    </div>
+
+    <div class="btn-group" id="actionButtons">
+      <button class="btn" onclick="acceptJourney()">Est-ce que tu veux continuer ta vie avec moi ?</button>
+    </div>
+  </div>
+
+  <script>
+    // Génération continue de cœurs flottants
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart-particle');
+      
+      const symbols = ['♥', '💖', '✨', '🌸', '💫'];
+      heart.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+      
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = Math.random() * 3 + 4 + 's';
+      heart.style.fontSize = Math.random() * 15 + 12 + 'px';
+      
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 7000);
+    }
+
+    setInterval(createHeart, 300);
+
+    // Transition vers le message de conquête du monde
+    function acceptJourney() {
+      const card = document.getElementById('mainCard');
+      
+      card.classList.add('fade-out');
+
+      setTimeout(() => {
+        card.innerHTML = `
+          <div class="fade-in">
+            <div class="globe-icon">🌍✨</div>
+            <h1 class="title">Alors prépare tes bagages...</h1>
+            <p style="font-size: 1.15rem; line-height: 1.9; color: #e2e8f0; margin-bottom: 2.5rem; text-align: center;">
+              Viens, on va conquérir le monde ensemble.<br><br>
+              Toi et moi, main dans la main, à la découverte de chaque horizon, à faire le tour de la Terre et à créer des souvenirs inoubliables aux quatre coins du globe.
+            </p>
+            <button class="btn" onclick="burstHearts()">En route pour l'aventure ! 🚀</button>
+          </div>
+        `;
+        card.classList.remove('fade-out');
+      }, 600);
+    }
+
+    // Effet visuel supplémentaire au clic sur le dernier bouton
+    function burstHearts() {
+      for (let i = 0; i < 30; i++) {
+        setTimeout(createHeart, i * 50);
+      }
+    }
+  </script>
+</body>
+</html>
